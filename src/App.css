@@ -839,10 +839,7 @@ main {
 
 .modal-icon svg {
   filter: drop-shadow(0 10px 30px rgba(87, 243, 255, 0.3));
-<<<<<<< HEAD
-=======
   color: var(--accent);
->>>>>>> 52d41ea (Submit Form UI Changed)
 }
 
 .modal-title {

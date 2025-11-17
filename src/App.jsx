@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import emailjs from '@emailjs/browser'
 
 const services = [
   {
@@ -133,18 +134,6 @@ function App() {
     
     setIsSubmitting(true)
 
-<<<<<<< HEAD
-    // Simulate a brief delay for better UX
-    await new Promise(resolve => setTimeout(resolve, 500))
-
-    const userName = formData.get('name') || 'there'
-    setSubmittedName(userName)
-    setShowSuccessModal(true)
-    
-    // Reset the form
-    if (form) {
-      form.reset()
-=======
     const templateParams = {
       from_name: formData.get('name'),
       from_email: formData.get('email'),
@@ -185,10 +174,7 @@ function App() {
       window.alert('Sorry, there was an error submitting your form. Please try again or contact us directly at hello@smartclient360.com')
     } finally {
       setIsSubmitting(false)
->>>>>>> 52d41ea (Submit Form UI Changed)
     }
-    
-    setIsSubmitting(false)
   }
 
   return (
@@ -503,42 +489,11 @@ function App() {
 
       {/* Success Modal */}
       {showSuccessModal && (
-<<<<<<< HEAD
         <div className="modal-overlay" onClick={closeSuccessModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={closeSuccessModal} aria-label="Close">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-            <div className="modal-icon">
-              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="32" r="32" fill="url(#gradient)" opacity="0.2"/>
-                <path d="M22 32L28 38L42 24" stroke="url(#gradient)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-                <defs>
-                  <linearGradient id="gradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#57f3ff"/>
-                    <stop offset="1" stopColor="#27b1ff"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <h2 className="modal-title">Thanks for reaching out, {submittedName}! 🚀</h2>
-            <p className="modal-message">
-              We're thrilled you're interested in working with SmartClient360. Your message has been received and our team is already reviewing it.
-            </p>
-            <p className="modal-timeline">
-              We typically respond within <strong>one business day</strong>, but you can expect to hear from us <strong>as soon as possible</strong>. We know great ideas can't wait!
-            </p>
-            <div className="modal-cta">
-              <button className="cta primary" onClick={closeSuccessModal}>
-                Got it, thanks!
-=======
-        <div className="modal-overlay" onClick={() => setShowSuccessModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <button 
               className="modal-close" 
-              onClick={() => setShowSuccessModal(false)}
+              onClick={closeSuccessModal}
               aria-label="Close modal"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -570,9 +525,8 @@ function App() {
             </div>
             
             <div className="modal-cta">
-              <button className="cta primary" onClick={() => setShowSuccessModal(false)}>
+              <button className="cta primary" onClick={closeSuccessModal}>
                 Got It
->>>>>>> 52d41ea (Submit Form UI Changed)
               </button>
             </div>
           </div>
