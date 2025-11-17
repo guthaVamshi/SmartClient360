@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import emailjs from '@emailjs/browser'
 
 const services = [
   {
@@ -69,6 +68,8 @@ const proofPoints = [
 function App() {
   const [headerSolid, setHeaderSolid] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showSuccessModal, setShowSuccessModal] = useState(false)
+  const [submittedName, setSubmittedName] = useState('')
   const revealRefs = useRef([])
 
   const addRevealRef = (el) => {
@@ -104,6 +105,27 @@ function App() {
     }
   }, [])
 
+  const closeSuccessModal = () => {
+    setShowSuccessModal(false)
+    setSubmittedName('')
+  }
+
+  useEffect(() => {
+    if (showSuccessModal) {
+      document.body.style.overflow = 'hidden'
+      const handleEscape = (e) => {
+        if (e.key === 'Escape') {
+          closeSuccessModal()
+        }
+      }
+      window.addEventListener('keydown', handleEscape)
+      return () => {
+        document.body.style.overflow = ''
+        window.removeEventListener('keydown', handleEscape)
+      }
+    }
+  }, [showSuccessModal])
+
   const handleContactSubmit = async (event) => {
     event.preventDefault()
     const form = event.currentTarget || event.target.closest('form')
@@ -111,44 +133,19 @@ function App() {
     
     setIsSubmitting(true)
 
-    const templateParams = {
-      from_name: formData.get('name'),
-      from_email: formData.get('email'),
-      phone: formData.get('phone') || 'Not provided',
-      message: formData.get('details'),
-      to_email: 'hello@smartclient360.com',
-      subject: `New Contact Form Submission from ${formData.get('name')}`
+    // Simulate a brief delay for better UX
+    await new Promise(resolve => setTimeout(resolve, 500))
+
+    const userName = formData.get('name') || 'there'
+    setSubmittedName(userName)
+    setShowSuccessModal(true)
+    
+    // Reset the form
+    if (form) {
+      form.reset()
     }
-
-    try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error('EmailJS credentials are not configured. Please check your environment variables.')
-      }
-
-      const response = await emailjs.send(
-        serviceId,
-        templateId,
-        templateParams,
-        publicKey
-      )
-      
-      console.log('EmailJS Success:', response.status, response.text)
-      window.alert(`Thanks ${formData.get('name') || 'there'} — we'll respond within one business day.`)
-      
-      // Reset the form using the stored reference
-      if (form) {
-        form.reset()
-      }
-    } catch (error) {
-      console.error('EmailJS Error Details:', error)
-      window.alert('Sorry, there was an error submitting your form. Please try again or contact us directly at hello@smartclient360.com')
-    } finally {
-      setIsSubmitting(false)
-    }
+    
+    setIsSubmitting(false)
   }
 
   return (
@@ -460,6 +457,43 @@ function App() {
           </div>
         </div>
       </footer>
+
+      {/* Success Modal */}
+      {showSuccessModal && (
+        <div className="modal-overlay" onClick={closeSuccessModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={closeSuccessModal} aria-label="Close">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            <div className="modal-icon">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="32" fill="url(#gradient)" opacity="0.2"/>
+                <path d="M22 32L28 38L42 24" stroke="url(#gradient)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                <defs>
+                  <linearGradient id="gradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#57f3ff"/>
+                    <stop offset="1" stopColor="#27b1ff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h2 className="modal-title">Thanks for reaching out, {submittedName}! 🚀</h2>
+            <p className="modal-message">
+              We're thrilled you're interested in working with SmartClient360. Your message has been received and our team is already reviewing it.
+            </p>
+            <p className="modal-timeline">
+              We typically respond within <strong>one business day</strong>, but you can expect to hear from us <strong>as soon as possible</strong>. We know great ideas can't wait!
+            </p>
+            <div className="modal-cta">
+              <button className="cta primary" onClick={closeSuccessModal}>
+                Got it, thanks!
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

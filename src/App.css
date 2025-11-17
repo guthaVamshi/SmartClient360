@@ -726,3 +726,215 @@ main {
     height: 18px;
   }
 }
+
+/* Success Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 12, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: linear-gradient(135deg, rgba(3, 6, 12, 0.98), rgba(6, 14, 26, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  padding: 3rem 2.5rem;
+  max-width: 540px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 60px rgba(87, 243, 255, 0.15);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(87, 243, 255, 0.5);
+  color: var(--text);
+  transform: rotate(90deg);
+}
+
+.modal-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-icon svg {
+  filter: drop-shadow(0 10px 30px rgba(87, 243, 255, 0.3));
+}
+
+.modal-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 1rem 0;
+  background: linear-gradient(135deg, var(--text), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  animation: fadeInUp 0.5s ease-out 0.3s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-message {
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin: 0 0 1.5rem 0;
+  animation: fadeInUp 0.5s ease-out 0.4s both;
+}
+
+.modal-timeline {
+  text-align: center;
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 1rem;
+  margin: 0 0 2rem 0;
+  padding: 1.5rem;
+  background: rgba(87, 243, 255, 0.08);
+  border-radius: 20px;
+  border: 1px solid rgba(87, 243, 255, 0.2);
+  animation: fadeInUp 0.5s ease-out 0.5s both;
+}
+
+.modal-timeline strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.modal-cta {
+  display: flex;
+  justify-content: center;
+  animation: fadeInUp 0.5s ease-out 0.6s both;
+}
+
+.modal-cta .cta {
+  min-width: 200px;
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 2.5rem 1.5rem;
+    border-radius: 24px;
+  }
+
+  .modal-close {
+    top: 1rem;
+    right: 1rem;
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal-icon {
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-icon svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .modal-title {
+    font-size: 1.5rem;
+  }
+
+  .modal-message {
+    font-size: 0.95rem;
+  }
+
+  .modal-timeline {
+    padding: 1.25rem;
+    font-size: 0.9rem;
+  }
+}
