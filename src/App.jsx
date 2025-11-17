@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import emailjs from '@emailjs/browser'
 
 const services = [
   {
@@ -67,6 +68,7 @@ const proofPoints = [
 
 function App() {
   const [headerSolid, setHeaderSolid] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const revealRefs = useRef([])
 
   const addRevealRef = (el) => {
@@ -102,12 +104,51 @@ function App() {
     }
   }, [])
 
-  const handleContactSubmit = (event) => {
+  const handleContactSubmit = async (event) => {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const name = formData.get('name')
-    window.alert(`Thanks ${name || 'there'} — we’ll respond within one business day.`)
-    event.currentTarget.reset()
+    const form = event.currentTarget || event.target.closest('form')
+    const formData = new FormData(form)
+    
+    setIsSubmitting(true)
+
+    const templateParams = {
+      from_name: formData.get('name'),
+      from_email: formData.get('email'),
+      phone: formData.get('phone') || 'Not provided',
+      message: formData.get('details'),
+      to_email: 'hello@smartclient360.com',
+      subject: `New Contact Form Submission from ${formData.get('name')}`
+    }
+
+    try {
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error('EmailJS credentials are not configured. Please check your environment variables.')
+      }
+
+      const response = await emailjs.send(
+        serviceId,
+        templateId,
+        templateParams,
+        publicKey
+      )
+      
+      console.log('EmailJS Success:', response.status, response.text)
+      window.alert(`Thanks ${formData.get('name') || 'there'} — we'll respond within one business day.`)
+      
+      // Reset the form using the stored reference
+      if (form) {
+        form.reset()
+      }
+    } catch (error) {
+      console.error('EmailJS Error Details:', error)
+      window.alert('Sorry, there was an error submitting your form. Please try again or contact us directly at hello@smartclient360.com')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -330,8 +371,8 @@ function App() {
                   required
                 />
               </label>
-              <button type="submit" className="cta primary">
-                Submit
+              <button type="submit" className="cta primary" disabled={isSubmitting}>
+                {isSubmitting ? 'Submitting...' : 'Submit'}
               </button>
             </form>
             <div className="contact-side">
