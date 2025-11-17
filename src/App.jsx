@@ -133,6 +133,7 @@ function App() {
     
     setIsSubmitting(true)
 
+<<<<<<< HEAD
     // Simulate a brief delay for better UX
     await new Promise(resolve => setTimeout(resolve, 500))
 
@@ -143,6 +144,48 @@ function App() {
     // Reset the form
     if (form) {
       form.reset()
+=======
+    const templateParams = {
+      from_name: formData.get('name'),
+      from_email: formData.get('email'),
+      phone: formData.get('phone') || 'Not provided',
+      message: formData.get('details'),
+      to_email: 'hello@smartclient360.com',
+      subject: `New Contact Form Submission from ${formData.get('name')}`
+    }
+
+    try {
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error('EmailJS credentials are not configured. Please check your environment variables.')
+      }
+
+      const response = await emailjs.send(
+        serviceId,
+        templateId,
+        templateParams,
+        publicKey
+      )
+      
+      console.log('EmailJS Success:', response.status, response.text)
+      
+      // Store the name and show modal
+      setSubmittedName(formData.get('name') || 'there')
+      setShowSuccessModal(true)
+      
+      // Reset the form using the stored reference
+      if (form) {
+        form.reset()
+      }
+    } catch (error) {
+      console.error('EmailJS Error Details:', error)
+      window.alert('Sorry, there was an error submitting your form. Please try again or contact us directly at hello@smartclient360.com')
+    } finally {
+      setIsSubmitting(false)
+>>>>>>> 52d41ea (Submit Form UI Changed)
     }
     
     setIsSubmitting(false)
@@ -460,6 +503,7 @@ function App() {
 
       {/* Success Modal */}
       {showSuccessModal && (
+<<<<<<< HEAD
         <div className="modal-overlay" onClick={closeSuccessModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <button className="modal-close" onClick={closeSuccessModal} aria-label="Close">
@@ -489,6 +533,46 @@ function App() {
             <div className="modal-cta">
               <button className="cta primary" onClick={closeSuccessModal}>
                 Got it, thanks!
+=======
+        <div className="modal-overlay" onClick={() => setShowSuccessModal(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button 
+              className="modal-close" 
+              onClick={() => setShowSuccessModal(false)}
+              aria-label="Close modal"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            
+            <div className="modal-icon">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none" strokeDasharray="60" strokeDashoffset="60">
+                  <animate attributeName="stroke-dashoffset" dur="0.5s" to="0" fill="freeze"/>
+                </circle>
+                <path d="M8 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" strokeDasharray="10" strokeDashoffset="10">
+                  <animate attributeName="stroke-dashoffset" dur="0.3s" begin="0.2s" to="0" fill="freeze"/>
+                </path>
+              </svg>
+            </div>
+            
+            <h2 className="modal-title">Thank You, {submittedName}!</h2>
+            
+            <p className="modal-message">
+              We've received your message and will get back to you within one business day.
+            </p>
+            
+            <div className="modal-timeline">
+              <strong>What happens next?</strong><br />
+              Our team will review your project details and reach out to discuss your needs and provide a transparent estimate.
+            </div>
+            
+            <div className="modal-cta">
+              <button className="cta primary" onClick={() => setShowSuccessModal(false)}>
+                Got It
+>>>>>>> 52d41ea (Submit Form UI Changed)
               </button>
             </div>
           </div>
